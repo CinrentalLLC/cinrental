@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaTiktok, FaXTwitter } from "react-icons/fa6";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -198,11 +198,13 @@ export default function ContactPage() {
                 }}
               >
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/cinrental/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Cin Rental on Instagram"
                 >
                   <FaInstagram
+                    aria-hidden="true"
                     style={{
                       fontSize: "30px",
                       color: "#E4405F",
@@ -211,11 +213,13 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/cinrental"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Cin Rental on Facebook"
                 >
                   <FaFacebookF
+                    aria-hidden="true"
                     style={{
                       fontSize: "30px",
                       color: "#1877F2",
@@ -224,11 +228,28 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href="https://x.com"
+                  href="https://x.com/CinRental"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Cin Rental on X"
                 >
                   <FaXTwitter
+                    aria-hidden="true"
+                    style={{
+                      fontSize: "30px",
+                      color: "#ffffff",
+                    }}
+                  />
+                </a>
+
+                <a
+                  href="https://www.tiktok.com/@cinrental"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Cin Rental on TikTok"
+                >
+                  <FaTiktok
+                    aria-hidden="true"
                     style={{
                       fontSize: "30px",
                       color: "#ffffff",
@@ -240,8 +261,10 @@ export default function ContactPage() {
                   href="https://youtube.com"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Cin Rental on YouTube"
                 >
                   <FaYoutube
+                    aria-hidden="true"
                     style={{
                       fontSize: "34px",
                       color: "#FF0000",

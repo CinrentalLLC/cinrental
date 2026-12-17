@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Cinzel } from "next/font/google";
 import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaTiktok, FaXTwitter } from "react-icons/fa6";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -242,20 +242,24 @@ export default function Home() {
       </div>
 
       <div style={{ marginTop: "20px", display: "flex", justifyContent: "center", gap: "20px" }}>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-          <FaInstagram style={{ ...iconBase, color: "#E4405F" }} />
+        <a href="https://www.instagram.com/cinrental/" target="_blank" rel="noopener noreferrer" aria-label="Cin Rental on Instagram">
+          <FaInstagram aria-hidden="true" style={{ ...iconBase, color: "#E4405F" }} />
         </a>
 
-        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-          <FaFacebookF style={{ ...iconBase, color: "#1877F2" }} />
+        <a href="https://www.facebook.com/cinrental" target="_blank" rel="noopener noreferrer" aria-label="Cin Rental on Facebook">
+          <FaFacebookF aria-hidden="true" style={{ ...iconBase, color: "#1877F2" }} />
         </a>
 
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer">
-          <FaXTwitter style={{ ...iconBase, color: "#fff" }} />
+        <a href="https://x.com/CinRental" target="_blank" rel="noopener noreferrer" aria-label="Cin Rental on X">
+          <FaXTwitter aria-hidden="true" style={{ ...iconBase, color: "#fff" }} />
         </a>
 
-        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-          <FaYoutube style={{ ...iconBase, color: "#FF0000" }} />
+        <a href="https://www.tiktok.com/@cinrental" target="_blank" rel="noopener noreferrer" aria-label="Cin Rental on TikTok">
+          <FaTiktok aria-hidden="true" style={{ ...iconBase, color: "#fff" }} />
+        </a>
+
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Cin Rental on YouTube">
+          <FaYoutube aria-hidden="true" style={{ ...iconBase, color: "#FF0000" }} />
         </a>
       </div>
 

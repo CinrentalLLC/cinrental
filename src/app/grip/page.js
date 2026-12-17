@@ -156,7 +156,7 @@ export default function GripPage() {
           Home
         </Link>
 
-        <Link href="/about" style={{ color: "white", textDecoration: "none" }}>
+        <Link href="/about-us" style={{ color: "white", textDecoration: "none" }}>
           About Us
         </Link>
 
