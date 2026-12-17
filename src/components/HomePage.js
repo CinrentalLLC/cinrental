@@ -7,6 +7,7 @@ import { useQuote } from "@/components/QuoteProvider";
 import { Icon } from "@/components/Icons";
 import RentalsShowcase from "@/components/RentalsShowcase";
 import { ContactBand } from "@/components/ContactForm";
+import { TiltCard } from "@/components/useTilt";
 
 const featured = cameras.filter((item) => item.dailyPrice != null);
 
@@ -27,7 +28,7 @@ function FeaturedRow({ item }) {
   };
 
   return (
-    <article className="prow rv">
+    <TiltCard tag="article" className="prow rv">
       <span className="pico">
         <img src={item.img} alt="" />
       </span>
@@ -45,7 +46,7 @@ function FeaturedRow({ item }) {
         <Icon name="plus" />
         <span>{added ? "Added" : "Add to quote"}</span>
       </button>
-    </article>
+    </TiltCard>
   );
 }
 
@@ -68,6 +69,7 @@ export default function HomePage() {
           aria-label="Film set with cinema cameras, lights, and dolly track"
         />
         <div className="hero-vignette" aria-hidden="true" />
+        <div className="hero-glow" aria-hidden="true" />
         <div className="wrap hero-copy">
           <div className="h-in">
             <span className="eyebrow">North Hollywood · Since 2023</span>
@@ -149,10 +151,10 @@ export default function HomePage() {
               </p>
             </div>
             <div className="slist">
-              <div><Icon name="cam" /><b>Cameras</b><span>Price on request</span></div>
-              <div><Icon name="lens" /><b>Lenses</b><span>Price on request</span></div>
-              <div><Icon name="light" /><b>Lighting</b><span>Price on request</span></div>
-              <div><Icon name="sound" /><b>Sound</b><span>Price on request</span></div>
+              <TiltCard><Icon name="cam" /><b>Cameras</b><span>Price on request</span></TiltCard>
+              <TiltCard><Icon name="lens" /><b>Lenses</b><span>Price on request</span></TiltCard>
+              <TiltCard><Icon name="light" /><b>Lighting</b><span>Price on request</span></TiltCard>
+              <TiltCard><Icon name="sound" /><b>Sound</b><span>Price on request</span></TiltCard>
             </div>
             <div className="ctas">
               <button className="btn pri" type="button" onClick={askSale}>
@@ -187,22 +189,22 @@ export default function HomePage() {
             </article>
           </div>
           <div className="services">
-            <article className="svc rv">
+            <TiltCard tag="article" className="svc rv">
               <img src="/production-services-los-angeles.jpg" alt="Production services in Los Angeles" />
               <div>
                 <h3>Production services</h3>
                 <p>Full production support for commercials, music videos, short films, and live events.</p>
                 <Link href="/production">Explore production →</Link>
               </div>
-            </article>
-            <article className="svc rv">
+            </TiltCard>
+            <TiltCard tag="article" className="svc rv">
               <img src="/cin-rental-podcast-studio-set.jpg" alt="Podcast studio set" />
               <div>
                 <h3>Studio rentals</h3>
                 <p>Podcast studio, interview setup, edit room, and color grading suite rentals.</p>
                 <Link href="/studio">See the studios →</Link>
               </div>
-            </article>
+            </TiltCard>
           </div>
         </div>
       </section>

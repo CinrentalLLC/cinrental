@@ -4,6 +4,33 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { departments } from "@/lib/catalog";
 import { Icon } from "@/components/Icons";
+import { useTilt } from "@/components/useTilt";
+
+function RentTile({ item }) {
+  const ref = useRef(null);
+  useTilt(ref);
+  return (
+    <article className="rent-card" ref={ref}>
+      <Link href={item.href} aria-label={`${item.title}: ${item.blurb}`}>
+        <img src={item.img} alt={item.blurb} />
+        <span className="shade" />
+        <span className="glare" />
+        <span className="ico">
+          <Icon name={item.icon} />
+        </span>
+        <span className="card-body">
+          <span>
+            <h3>{item.title}</h3>
+            <p>{item.blurb}</p>
+          </span>
+          <span className="go">
+            <Icon name="arrow" />
+          </span>
+        </span>
+      </Link>
+    </article>
+  );
+}
 
 export default function RentalsShowcase() {
   const stageRef = useRef(null);
@@ -17,7 +44,6 @@ export default function RentalsShowcase() {
 
     const cards = [...grid.querySelectorAll(".rent-card")];
     const desk = window.matchMedia("(min-width: 861px)");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
 
@@ -54,63 +80,6 @@ export default function RentalsShowcase() {
       setActive(best);
     };
 
-    const cleanups = [];
-
-    if (fine.matches && !reduce) {
-      cards.forEach((card) => {
-        const image = card.querySelector("img");
-        const enter = () => {
-          card.classList.add("move");
-          grid.classList.add("hov");
-        };
-        const move = (event) => {
-          if (!desk.matches) return;
-          const rect = card.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-          card.style.setProperty("--rx", `${((0.5 - y) * 4).toFixed(2)}deg`);
-          card.style.setProperty("--ry", `${((x - 0.5) * 5).toFixed(2)}deg`);
-          card.style.setProperty("--lift", "10px");
-          image?.style.setProperty("--px", `${((0.5 - x) * 6).toFixed(1)}px`);
-          image?.style.setProperty("--py", `${((0.5 - y) * 6).toFixed(1)}px`);
-        };
-        const leave = () => {
-          card.classList.remove("move");
-          grid.classList.remove("hov");
-          card.style.setProperty("--rx", "0deg");
-          card.style.setProperty("--ry", "0deg");
-          card.style.setProperty("--lift", "0px");
-          image?.style.setProperty("--px", "0px");
-          image?.style.setProperty("--py", "0px");
-        };
-        card.addEventListener("pointerenter", enter);
-        card.addEventListener("pointermove", move);
-        card.addEventListener("pointerleave", leave);
-        cleanups.push(() => {
-          card.removeEventListener("pointerenter", enter);
-          card.removeEventListener("pointermove", move);
-          card.removeEventListener("pointerleave", leave);
-        });
-      });
-
-      const lean = (event) => {
-        if (!desk.matches) return;
-        const rect = stage.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        grid.style.transform = `rotateY(${x * 1.1}deg) rotateX(${-y * 0.7}deg)`;
-      };
-      const reset = () => {
-        grid.style.transform = "";
-      };
-      stage.addEventListener("pointermove", lean);
-      stage.addEventListener("pointerleave", reset);
-      cleanups.push(() => {
-        stage.removeEventListener("pointermove", lean);
-        stage.removeEventListener("pointerleave", reset);
-      });
-    }
-
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(curve);
@@ -131,7 +100,6 @@ export default function RentalsShowcase() {
       grid.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       desk.removeEventListener("change", onResize);
-      cleanups.forEach((fn) => fn());
     };
   }, []);
 
@@ -154,25 +122,7 @@ export default function RentalsShowcase() {
         <div className="stage" ref={stageRef}>
           <div className="grid" id="grid" ref={gridRef}>
             {departments.map((item) => (
-              <article className="rent-card" key={item.href}>
-                <Link href={item.href} aria-label={`${item.title}: ${item.blurb}`}>
-                  <img src={item.img} alt={item.blurb} />
-                  <span className="shade" />
-                  <span className="glare" />
-                  <span className="ico">
-                    <Icon name={item.icon} />
-                  </span>
-                  <span className="card-body">
-                    <span>
-                      <h3>{item.title}</h3>
-                      <p>{item.blurb}</p>
-                    </span>
-                    <span className="go">
-                      <Icon name="arrow" />
-                    </span>
-                  </span>
-                </Link>
-              </article>
+              <RentTile item={item} key={item.href} />
             ))}
           </div>
         </div>
