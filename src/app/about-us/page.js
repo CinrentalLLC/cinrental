@@ -11,14 +11,18 @@ export default function AboutUsPage() {
   return (
     <main className="subpage">
       <div className="wrap">
-        <span className="eyebrow">North Hollywood · Since 2023</span>
-        <h1>Cin Rental & Production</h1>
-        <p className="quoteline">Built by filmmakers. Ready for your production.</p>
-        <p className="lead">
-          Cin Rental & Production was officially established in 2023 in Los Angeles, California. The company was created to provide professional cinema equipment rentals, production services, and creative support for filmmakers, content creators, production teams, podcasts, interviews, music videos, commercial shoots, and independent productions.
-        </p>
+        <header className="page-hero">
+          <div className="sec-head">
+            <span className="eyebrow">North Hollywood · Since 2023</span>
+            <h1>Cin Rental & Production</h1>
+            <p className="quoteline">Built by filmmakers. Ready for your production.</p>
+            <p className="lead">
+              Cin Rental & Production was officially established in 2023 in Los Angeles, California. The company was created to provide professional cinema equipment rentals, production services, and creative support for filmmakers, content creators, production teams, podcasts, interviews, music videos, commercial shoots, and independent productions.
+            </p>
+          </div>
+        </header>
 
-        <div className="banner">
+        <div className="banner rv">
           <img
             src="/film-set-rental-los-angeles.jpg"
             alt="Cinema camera, lights, and dolly track on a Los Angeles film set"
@@ -26,7 +30,7 @@ export default function AboutUsPage() {
         </div>
 
         <section className="founders">
-          <article className="panel">
+          <article className="panel rv">
             <p className="role">Founder & Owner</p>
             <h2>Shiva Khademi</h2>
             <p>
@@ -43,7 +47,7 @@ export default function AboutUsPage() {
             </p>
           </article>
 
-          <article className="panel">
+          <article className="panel rv">
             <p className="role">Co-Founder</p>
             <h2>Faez Moradipour</h2>
             <p>
@@ -61,7 +65,7 @@ export default function AboutUsPage() {
           </article>
         </section>
 
-        <article className="panel center">
+        <article className="panel center rv">
           <h2 style={{ color: "var(--a1)" }}>Our Mission</h2>
           <p>
             Cin Rental was built from real production experience. Our goal is not simply to rent equipment, but to support productions with reliable cinema tools, organized service, and practical understanding of what filmmakers actually need on set.

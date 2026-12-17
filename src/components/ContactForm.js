@@ -136,7 +136,7 @@ export function ContactBand({
   return (
     <section className="contact" id="contact">
       <div className="wrap">
-        <div className="sec-head rv" id="quote">
+        <div className={`sec-head rv${titleAs === "h1" ? " page-hero" : ""}`} id="quote">
           <span className="eyebrow">{eyebrow}</span>
           <Title>{title}</Title>
         </div>

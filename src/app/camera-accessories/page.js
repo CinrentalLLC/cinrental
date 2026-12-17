@@ -14,7 +14,7 @@ export default function Page() {
       eyebrow="Cameras"
       title="Camera Accessories Rentals in Los Angeles"
       lead="Gimbals, tripods, wireless follow focus, and camera support accessories."
-      active="Cameras"
+      active="Accessories"
       items={accessories}
     />
   );
