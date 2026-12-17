@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { cameras } from "@/lib/catalog";
 import { useQuote } from "@/components/QuoteProvider";
 import { Icon } from "@/components/Icons";
@@ -50,20 +50,7 @@ function FeaturedRow({ item }) {
 }
 
 export default function HomePage() {
-  const bgRef = useRef(null);
   const [preset, setPreset] = useState("");
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return undefined;
-    const bg = bgRef.current;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (bg && y < window.innerHeight * 1.2) bg.style.translate = `0 ${y * 0.25}px`;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const askSale = () => {
     setPreset("Equipment Purchase");
@@ -77,16 +64,26 @@ export default function HomePage() {
         <div
           className="hero-bg"
           id="heroBg"
-          ref={bgRef}
           role="img"
           aria-label="Film set with cinema cameras, lights, and dolly track"
         />
-        <div className="sweep" />
-        <div className="wrap">
+        <div className="hero-vignette" aria-hidden="true" />
+        <div className="sweep" aria-hidden="true" />
+        <div className="wrap hero-copy">
           <div className="h-in">
             <span className="eyebrow">North Hollywood · Since 2023</span>
             <h1>
-              Cinema equipment rentals in <em>Los Angeles</em>
+              <span className="hero-line hero-line-a">
+                <span className="d-only">Cinema equipment rentals</span>
+                <span className="m-only">
+                  Cinema
+                  <br />
+                  equipment rentals
+                </span>
+              </span>
+              <span className="hero-line hero-line-b">
+                in <em>Los Angeles</em>
+              </span>
             </h1>
             <p className="lead">
               Professional cinema equipment rentals, studio rentals, and production support for filmmakers and creative teams.
@@ -110,7 +107,7 @@ export default function HomePage() {
               </div>
               <div>
                 <b>9</b>
-                <span>Gear departments</span>
+                <span>Departments</span>
               </div>
             </div>
           </div>
@@ -122,12 +119,10 @@ export default function HomePage() {
 
       <section className="feat" id="cameras">
         <div className="wrap">
-          <div className="head rv" style={{ marginBottom: 0 }}>
-            <div>
-              <span className="eyebrow">Camera rentals</span>
-              <h2 style={{ marginTop: 12 }}>Ready to roll today</h2>
-            </div>
-            <p className="lead" style={{ margin: 0 }}>
+          <div className="sec-head rv">
+            <span className="eyebrow">Camera rentals</span>
+            <h2>Ready to roll today</h2>
+            <p className="lead">
               1–3 day rentals available. Weekly and package deals by quote.
             </p>
           </div>
@@ -136,7 +131,7 @@ export default function HomePage() {
               <FeaturedRow key={item.name} item={item} />
             ))}
           </div>
-          <p style={{ marginTop: 26 }}>
+          <p className="center-cta">
             <Link className="btn gho" href="/cameras">
               See all cameras and accessories
             </Link>
@@ -147,17 +142,12 @@ export default function HomePage() {
       <section className="sale" id="sale">
         <div className="wrap">
           <div className="salebox rv">
-            <div>
+            <div className="sec-head">
               <span className="tag">SALE</span>
-              <h2 style={{ marginTop: 18 }}>Own the gear you trust</h2>
+              <h2>Own the gear you trust</h2>
               <p className="lead">
                 Ask Cin Rental about cinema equipment for sale. Price on request. The same team that maintains the rental inventory can help you find a body, lens, light, or sound kit.
               </p>
-              <div className="ctas">
-                <button className="btn pri" type="button" onClick={askSale}>
-                  Ask about gear for sale
-                </button>
-              </div>
             </div>
             <div className="slist">
               <div><Icon name="cam" /><b>Cameras</b><span>Price on request</span></div>
@@ -165,15 +155,20 @@ export default function HomePage() {
               <div><Icon name="light" /><b>Lighting</b><span>Price on request</span></div>
               <div><Icon name="sound" /><b>Sound</b><span>Price on request</span></div>
             </div>
+            <div className="ctas">
+              <button className="btn pri" type="button" onClick={askSale}>
+                Ask about gear for sale
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="how" id="services">
         <div className="wrap">
-          <div className="rv">
+          <div className="sec-head rv">
             <span className="eyebrow">How it works</span>
-            <h2 style={{ marginTop: 12 }}>From quote to set in three steps</h2>
+            <h2>From quote to set in three steps</h2>
           </div>
           <div className="steps">
             <article className="step rv">
@@ -214,14 +209,14 @@ export default function HomePage() {
       </section>
 
       <section className="about" id="about">
-        <div className="wrap agrid">
-          <div className="rv">
+        <div className="wrap">
+          <div className="sec-head rv">
             <span className="eyebrow">About Cin Rental & Production</span>
-            <p className="quoteline">Built by filmmakers. Ready for your production.</p>
+            <h2 className="quoteline">Built by filmmakers. Ready for your production.</h2>
             <p className="lead">
               Cin Rental & Production was established in 2023 in Los Angeles to give filmmakers, creators, podcasts, music videos, commercials, and independent productions reliable cinema tools, organized service, and practical on-set support.
             </p>
-            <p style={{ marginTop: 18 }}>
+            <p className="center-cta">
               <Link className="text-link" href="/about-us">Read the full story →</Link>
             </p>
           </div>

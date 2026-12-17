@@ -146,12 +146,10 @@ export default function RentalsShowcase() {
   return (
     <section className="rent" id="rentals">
       <div className="wrap">
-        <div className="head rv">
-          <div>
-            <span className="eyebrow">Rentals</span>
-            <h2 style={{ marginTop: 12 }}>Everything your set needs</h2>
-          </div>
-          <p className="lead" style={{ margin: 0 }}>
+        <div className="sec-head rv">
+          <span className="eyebrow">Rentals</span>
+          <h2>Everything your set needs</h2>
+          <p className="lead">
             Nine departments, one pickup in North Hollywood. Pick a category to see the gear and daily rates.
           </p>
         </div>

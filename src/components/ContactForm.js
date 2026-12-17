@@ -136,9 +136,9 @@ export function ContactBand({
   return (
     <section className="contact" id="contact">
       <div className="wrap">
-        <div className="rv" id="quote">
+        <div className="sec-head rv" id="quote">
           <span className="eyebrow">{eyebrow}</span>
-          <Title style={{ marginTop: 12 }}>{title}</Title>
+          <Title>{title}</Title>
         </div>
         <div className="cgrid">
           <div className="cards2">
