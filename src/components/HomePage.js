@@ -68,7 +68,6 @@ export default function HomePage() {
           aria-label="Film set with cinema cameras, lights, and dolly track"
         />
         <div className="hero-vignette" aria-hidden="true" />
-        <div className="sweep" aria-hidden="true" />
         <div className="wrap hero-copy">
           <div className="h-in">
             <span className="eyebrow">North Hollywood · Since 2023</span>

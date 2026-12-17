@@ -25,8 +25,8 @@ export default function RentalsShowcase() {
       cards.forEach((card, index) => {
         if (desk.matches) {
           const col = index % 3;
-          card.style.setProperty("--cy", reduce ? "0deg" : ["7deg", "0deg", "-7deg"][col]);
-          card.style.setProperty("--oy", ["34px", "0px", "34px"][col]);
+          card.style.setProperty("--cy", reduce ? "0deg" : ["3deg", "0deg", "-3deg"][col]);
+          card.style.setProperty("--oy", ["12px", "0px", "12px"][col]);
           card.style.transform = "";
         } else {
           card.style.removeProperty("--cy");
@@ -49,7 +49,7 @@ export default function RentalsShowcase() {
         }
         card.style.transform = reduce
           ? ""
-          : `rotateY(${(-delta * 38).toFixed(1)}deg) scale(${(1 - Math.min(0.12, Math.abs(delta) * 0.18)).toFixed(3)})`;
+          : `rotateY(${(-delta * 14).toFixed(1)}deg) scale(${(1 - Math.min(0.05, Math.abs(delta) * 0.08)).toFixed(3)})`;
       });
       setActive(best);
     };
@@ -68,13 +68,11 @@ export default function RentalsShowcase() {
           const rect = card.getBoundingClientRect();
           const x = (event.clientX - rect.left) / rect.width;
           const y = (event.clientY - rect.top) / rect.height;
-          card.style.setProperty("--rx", `${((0.5 - y) * 12).toFixed(2)}deg`);
-          card.style.setProperty("--ry", `${((x - 0.5) * 14).toFixed(2)}deg`);
-          card.style.setProperty("--lift", "40px");
-          card.style.setProperty("--mx", `${x * 100}%`);
-          card.style.setProperty("--my", `${y * 100}%`);
-          image?.style.setProperty("--px", `${((0.5 - x) * 18).toFixed(1)}px`);
-          image?.style.setProperty("--py", `${((0.5 - y) * 18).toFixed(1)}px`);
+          card.style.setProperty("--rx", `${((0.5 - y) * 4).toFixed(2)}deg`);
+          card.style.setProperty("--ry", `${((x - 0.5) * 5).toFixed(2)}deg`);
+          card.style.setProperty("--lift", "10px");
+          image?.style.setProperty("--px", `${((0.5 - x) * 6).toFixed(1)}px`);
+          image?.style.setProperty("--py", `${((0.5 - y) * 6).toFixed(1)}px`);
         };
         const leave = () => {
           card.classList.remove("move");
@@ -100,7 +98,7 @@ export default function RentalsShowcase() {
         const rect = stage.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;
-        grid.style.transform = `rotateY(${x * 3}deg) rotateX(${-y * 2}deg)`;
+        grid.style.transform = `rotateY(${x * 1.1}deg) rotateX(${-y * 0.7}deg)`;
       };
       const reset = () => {
         grid.style.transform = "";
