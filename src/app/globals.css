@@ -211,7 +211,7 @@ html.motion .tilt-card.rv {
 }
 
 html.motion .tilt-card.rv.in {
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ly, 0px));
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--ly, 0px), 0);
 }
 
 .nav {
@@ -792,13 +792,11 @@ html.motion .tilt-card.rv.in {
   content: "";
   position: absolute;
   left: 50%;
-  top: 180px;
+  top: 140px;
   width: min(1100px, 100%);
-  height: 420px;
+  height: 480px;
   transform: translateX(-50%);
-  background: rgba(255, 170, 70, 0.1);
-  filter: blur(90px);
-  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 170, 70, 0.16), rgba(255, 170, 70, 0) 72%);
   pointer-events: none;
 }
 
@@ -812,56 +810,57 @@ html.motion .tilt-card.rv.in {
 }
 
 .stage {
-  perspective: 1100px;
+  position: relative;
 }
 
 .tilt-card {
   --rx: 0deg;
   --ry: 0deg;
-  --mx: 50%;
-  --my: 50%;
   --ly: 0px;
   position: relative;
-  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ly));
-  transform-style: preserve-3d;
+  overflow: hidden;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--ly), 0);
+  backface-visibility: hidden;
 }
 
-.tilt-light,
-.glare {
+.studio-light {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
   pointer-events: none;
-  z-index: 3;
+  z-index: 2;
   opacity: 0;
   background: radial-gradient(
-    circle at var(--mx) var(--my),
-    rgba(255, 246, 226, 0.9) 0%,
-    rgba(255, 206, 130, 0.34) 22%,
-    transparent 62%
+    circle,
+    rgba(255, 248, 232, 0.7) 0%,
+    rgba(255, 214, 150, 0.28) 30%,
+    rgba(255, 196, 120, 0) 68%
   );
-  mix-blend-mode: soft-light;
-  transition: opacity 0.42s var(--ease);
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
-.tilting .tilt-light,
-.tilting .glare {
-  opacity: 0.2;
+.studio-light.is-live,
+.rent-card.is-live,
+.tilt-card.is-live {
+  will-change: transform, opacity;
 }
 
 .card-body,
 .ico,
 .pcard .pad,
-.prow > :not(.tilt-light),
-.svc > :not(.tilt-light),
-.slist .tilt-card > :not(.tilt-light) {
+.prow > :not(.studio-light),
+.svc > :not(.studio-light),
+.slist .tilt-card > :not(.studio-light) {
   position: relative;
   z-index: 4;
 }
 
 .rent-card.tilting a {
-  border-color: rgba(247, 198, 75, 0.26);
-  box-shadow: 0 26px 44px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(247, 198, 75, 0.16);
+  border-color: rgba(247, 198, 75, 0.34);
 }
 
 .pico img,
@@ -878,24 +877,21 @@ html.motion .tilt-card.rv.in {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 26px;
-  transform-style: preserve-3d;
-  transition: transform 0.4s var(--ease);
 }
 
 .rent-card {
   --rx: 0deg;
   --ry: 0deg;
-  --lift: 0px;
-  --mx: 50%;
-  --my: 50%;
+  --ly: 0px;
   --oy: 0px;
   --cy: 0deg;
-  --ly: 0px;
+  --spin: 0deg;
+  --pop: 1;
   position: relative;
   border-radius: 26px;
-  transform-style: preserve-3d;
-  transition: filter 0.4s var(--ease), opacity 0.4s var(--ease);
-  transform: translateY(calc(var(--oy) + var(--ly))) rotateY(var(--cy)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform: perspective(1100px) translate3d(0, calc(var(--oy) + var(--ly)), 0) rotateY(calc(var(--cy) + var(--spin)))
+    rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--pop));
+  backface-visibility: hidden;
 }
 
 .rent-card a {
@@ -907,7 +903,6 @@ html.motion .tilt-card.rv.in {
   background: var(--s1);
   border: 1px solid rgba(247, 198, 75, 0.12);
   box-shadow: 0 28px 48px -32px rgba(0, 0, 0, 0.72);
-  transform-style: preserve-3d;
 }
 
 .rent-card img {
@@ -917,9 +912,8 @@ html.motion .tilt-card.rv.in {
   height: 112%;
   max-width: none;
   object-fit: cover;
-  transform: scale(var(--iz, 1.02));
-  transition: transform 0.4s var(--ease);
-  filter: saturate(0.98) brightness(0.92);
+  transform: translate3d(0, 0, 0) scale(var(--iz, 1.02));
+  transition: transform 0.45s var(--ease);
 }
 
 .rent-card.tilting img {
@@ -930,6 +924,7 @@ html.motion .tilt-card.rv.in {
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(rgba(11, 9, 7, 0.08), rgba(11, 9, 7, 0.08)),
     radial-gradient(ellipse at 50% 46%, transparent 50%, rgba(11, 9, 7, 0.32) 100%),
     linear-gradient(#0b090700 38%, #0b0907e0 100%);
 }
@@ -965,18 +960,31 @@ html.motion .tilt-card.rv.in {
   border-radius: 18px;
   display: grid;
   place-items: center;
-  background: rgba(11, 9, 7, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px) saturate(1.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transition:
-    transform 0.4s var(--ease),
-    background 0.8s var(--ease),
-    border-color 0.8s var(--ease),
-    box-shadow 0.8s var(--ease);
+  background: rgba(16, 12, 9, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.45s var(--ease);
+}
+
+.ico::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(255, 228, 160, 0.96), rgba(255, 168, 26, 0.74));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.rent-card:hover .ico::after {
+  opacity: 1;
 }
 
 .ico svg {
+  position: relative;
+  z-index: 1;
   width: 26px;
   height: 26px;
   stroke: #f4ede3;
@@ -984,16 +992,12 @@ html.motion .tilt-card.rv.in {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.7s var(--ease);
+  transition: stroke 0.45s var(--ease);
 }
 
 .rent-card:hover .ico {
   transform: rotate(-6deg) scale(1.03);
-  background: linear-gradient(145deg, rgba(255, 228, 160, 0.92), rgba(255, 168, 26, 0.62));
   border-color: rgba(255, 236, 190, 0.7);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 12px 28px -14px rgba(255, 168, 26, 0.85);
 }
 
 .rent-card:hover .ico svg {
@@ -1001,19 +1005,37 @@ html.motion .tilt-card.rv.in {
 }
 
 .go {
+  position: relative;
   flex: none;
   width: 48px;
   height: 48px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 1px solid #ffffff40;
-  background: #0b090755;
-  backdrop-filter: blur(8px);
-  transition: background 0.7s var(--ease), transform 0.8s var(--ease), border-color 0.7s var(--ease);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(16, 12, 9, 0.78);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), border-color 0.45s var(--ease);
+}
+
+.go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.rent-card:hover .go::before {
+  opacity: 1;
 }
 
 .go svg {
+  position: relative;
+  z-index: 1;
   width: 18px;
   height: 18px;
   stroke: #fff;
@@ -1023,7 +1045,6 @@ html.motion .tilt-card.rv.in {
 }
 
 .rent-card:hover .go {
-  background: #fff;
   border-color: #fff;
   transform: rotate(-45deg);
 }
@@ -1062,9 +1083,7 @@ html.motion .tilt-card.rv.in {
   border: 1px solid #ffffff10;
   transition:
     background 0.7s var(--ease),
-    border-color 0.7s var(--ease),
-    transform 0.38s var(--ease),
-    box-shadow 0.38s var(--ease);
+    border-color 0.7s var(--ease);
 }
 
 .prow:hover,
@@ -1226,7 +1245,7 @@ html.motion .tilt-card.rv.in {
   border-radius: 16px;
   background: #ffffff08;
   border: 1px solid #ffffff12;
-  transition: transform 0.38s var(--ease), background 0.38s var(--ease), border-color 0.38s var(--ease);
+  transition: background 0.38s var(--ease), border-color 0.38s var(--ease);
 }
 
 .slist div:hover,
@@ -1630,7 +1649,7 @@ select option {
   flex-direction: column;
   min-height: 100%;
   box-shadow: 0 18px 36px -28px rgba(0, 0, 0, 0.65);
-  transition: transform 0.38s var(--ease), border-color 0.38s var(--ease), box-shadow 0.38s var(--ease);
+  transition: border-color 0.38s var(--ease);
 }
 
 .pcard:hover,
@@ -2146,7 +2165,6 @@ footer li a:hover {
 
 @media (max-width: 860px) {
   .stage {
-    perspective: 900px;
     margin: 0 calc(-1 * clamp(18px, 4vw, 40px));
   }
 
@@ -2339,6 +2357,17 @@ footer li a:hover {
     top: -4px;
     right: -4px;
   }
+}
+
+.rent-card,
+.tilt-card,
+.pcard.tilt-card,
+.prow.tilt-card,
+.svc.tilt-card,
+.slist .tilt-card,
+html.motion .tilt-card.rv,
+html.motion .tilt-card.rv.in {
+  transition: opacity 0.65s var(--ease), border-color 0.45s var(--ease), background-color 0.45s var(--ease), color 0.45s var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {

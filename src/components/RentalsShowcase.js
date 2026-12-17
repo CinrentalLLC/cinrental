@@ -12,9 +12,9 @@ function RentTile({ item }) {
   return (
     <article className="rent-card" ref={ref}>
       <Link href={item.href} aria-label={`${item.title}: ${item.blurb}`}>
-        <img src={item.img} alt={item.blurb} />
+        <img src={item.img} alt={item.blurb} decoding="async" draggable="false" />
         <span className="shade" />
-        <span className="glare" />
+        <span className="studio-light" aria-hidden="true" />
         <span className="ico">
           <Icon name={item.icon} />
         </span>
@@ -46,17 +46,20 @@ export default function RentalsShowcase() {
     const desk = window.matchMedia("(min-width: 861px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
+    let shown = 0;
 
     const layout = () => {
       cards.forEach((card, index) => {
+        card.style.transform = "";
         if (desk.matches) {
           const col = index % 3;
           card.style.setProperty("--cy", reduce ? "0deg" : ["3deg", "0deg", "-3deg"][col]);
           card.style.setProperty("--oy", ["12px", "0px", "12px"][col]);
-          card.style.transform = "";
+          card.style.setProperty("--spin", "0deg");
+          card.style.setProperty("--pop", "1");
         } else {
-          card.style.removeProperty("--cy");
-          card.style.removeProperty("--oy");
+          card.style.setProperty("--cy", "0deg");
+          card.style.setProperty("--oy", "0px");
         }
       });
     };
@@ -73,11 +76,15 @@ export default function RentalsShowcase() {
           bestDistance = Math.abs(delta);
           best = index;
         }
-        card.style.transform = reduce
-          ? ""
-          : `rotateY(${(-delta * 14).toFixed(1)}deg) scale(${(1 - Math.min(0.05, Math.abs(delta) * 0.08)).toFixed(3)})`;
+        const spin = reduce ? 0 : -delta * 14;
+        const pop = reduce ? 1 : 1 - Math.min(0.05, Math.abs(delta) * 0.08);
+        card.style.setProperty("--spin", `${spin.toFixed(2)}deg`);
+        card.style.setProperty("--pop", pop.toFixed(3));
       });
-      setActive(best);
+      if (best !== shown) {
+        shown = best;
+        setActive(best);
+      }
     };
 
     const onScroll = () => {
