@@ -1,19 +1,19 @@
-import { Cinzel, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import SiteFrame from "@/components/SiteFrame";
 import "./globals.css";
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cinzel",
+const cinzel = localFont({
+  src: "../fonts/cinzel-latin.woff2",
+  weight: "500 700",
   display: "swap",
+  variable: "--font-cinzel",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
+const manrope = localFont({
+  src: "../fonts/manrope-latin.woff2",
+  weight: "200 800",
   display: "swap",
+  variable: "--font-manrope",
 });
 
 export const metadata = {
