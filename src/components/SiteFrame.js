@@ -320,12 +320,12 @@ function Reveal({ children }) {
           const siblings = [...el.parentElement.children].filter((node) =>
             node.classList.contains("rv")
           );
-          el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 6) * 80}ms`;
+          el.style.transitionDelay = `${Math.min(siblings.indexOf(el), 7) * 110}ms`;
           el.classList.add("in");
           io.unobserve(el);
         });
       },
-      { rootMargin: "0px 0px -8% 0px" }
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.08 }
     );
 
     const mark = () => {

@@ -14,15 +14,19 @@ export default function Page() {
     <main>
       <section className="subpage" style={{ paddingBottom: 0 }}>
         <div className="wrap">
-          <span className="eyebrow">Custom set</span>
-          <h1>Build a package around your shoot</h1>
-          <p className="lead">
-            Choose from the real Cin Rental departments, add the pieces you need to your quote, and tell us the dates. We confirm availability from North Hollywood.
-          </p>
-          <div className="ctas">
-            <Link className="btn pri" href="/packages">See ready-to-shoot packages</Link>
-            <Link className="btn gho" href="/booking">Open your quote</Link>
-          </div>
+          <header className="page-hero">
+            <div className="sec-head">
+              <span className="eyebrow">Custom set</span>
+              <h1>Build a package around your shoot</h1>
+              <p className="lead">
+                Choose from the real Cin Rental departments, add the pieces you need to your quote, and tell us the dates. We confirm availability from North Hollywood.
+              </p>
+              <div className="ctas">
+                <Link className="btn pri" href="/packages">See ready-to-shoot packages</Link>
+                <Link className="btn gho" href="/booking">Open your quote</Link>
+              </div>
+            </div>
+          </header>
         </div>
       </section>
       <RentalsShowcase />

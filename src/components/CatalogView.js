@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { departments, formatPrice } from "@/lib/catalog";
 import { useQuote } from "@/components/QuoteProvider";
+import { TiltCard } from "@/components/useTilt";
 
 function ProductCard({ item }) {
   const { addItem } = useQuote();
@@ -29,7 +30,7 @@ function ProductCard({ item }) {
   };
 
   return (
-    <article className="pcard">
+    <TiltCard tag="article" className="pcard rv">
       <div className={`shot${item.fit === "contain" ? " contain" : ""}`}>
         <img src={encodeURI(item.img)} alt={item.name} />
       </div>
@@ -89,24 +90,34 @@ function ProductCard({ item }) {
           </>
         )}
       </div>
-    </article>
+    </TiltCard>
   );
 }
+
+const switches = departments.flatMap((item) =>
+  item.title === "Monitors"
+    ? [item, { title: "Accessories", href: "/camera-accessories" }]
+    : [item]
+);
 
 export default function CatalogView({ eyebrow, title, lead, active, items }) {
   return (
     <main className="subpage">
       <div className="wrap">
-        <span className="eyebrow">{eyebrow}</span>
-        <h1>{title}</h1>
-        <p className="lead">{lead}</p>
-        <div className="chips" aria-label="Departments">
-          {departments.map((item) => (
-            <Link key={item.href} href={item.href} className={`chip${item.title === active ? " on" : ""}`}>
-              {item.title}
-            </Link>
-          ))}
-        </div>
+        <header className="page-hero">
+          <div className="sec-head">
+            <span className="eyebrow">{eyebrow}</span>
+            <h1>{title}</h1>
+            <p className="lead">{lead}</p>
+          </div>
+          <div className="chips" aria-label="Departments">
+            {switches.map((item) => (
+              <Link key={item.href} href={item.href} className={`chip${item.title === active ? " on" : ""}`}>
+                {item.title}
+              </Link>
+            ))}
+          </div>
+        </header>
         <div className="catalog">
           {items.map((item) => (
             <ProductCard key={item.name} item={item} />

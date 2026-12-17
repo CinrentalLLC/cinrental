@@ -121,14 +121,21 @@ ${client.message}`;
   return (
     <main className="subpage">
       <div className="wrap">
-        <Link href="/" className="text-link">← Back home</Link>
-        <h1 style={{ marginTop: 18 }}>Quote</h1>
-        <p className="lead">Review the gear you selected, choose dates, and send it to Cin Rental.</p>
+        <header className="page-hero">
+          <div className="sec-head">
+            <p className="back-link">
+              <Link href="/" className="text-link">← Back home</Link>
+            </p>
+            <span className="eyebrow">North Hollywood</span>
+            <h1>Quote</h1>
+            <p className="lead">Review the gear you selected, choose dates, and send it to Cin Rental.</p>
+          </div>
+        </header>
 
         {!ready ? (
-          <p className="lead">Loading your quote…</p>
+          <p className="lead" style={{ textAlign: "center" }}>Loading your quote…</p>
         ) : items.length === 0 ? (
-          <div style={{ marginTop: 40 }}>
+          <div className="sec-head" style={{ marginTop: 28 }}>
             <h2>No items selected</h2>
             <p className="lead">Add rental equipment first, then come back to send the quote.</p>
             <div className="ctas">
@@ -145,7 +152,7 @@ ${client.message}`;
                   ? Number(item.dailyPrice) * Number(item.qty || 0) * days
                   : null;
                 return (
-                  <article className="line" key={item.name}>
+                  <article className="line rv" key={item.name}>
                     {item.img ? <img src={encodeURI(item.img)} alt="" /> : <span className="ph" />}
                     <div>
                       <h3>{item.name}</h3>
@@ -172,7 +179,7 @@ ${client.message}`;
               })}
             </div>
 
-            <div className="totalbox">
+            <div className="totalbox rv">
               <div className="two">
                 <label>
                   Rental start date
@@ -201,7 +208,7 @@ ${client.message}`;
           </>
         ) : (
           <form
-            className="form"
+            className="form rv"
             style={{ marginTop: 28 }}
             onSubmit={(event) => {
               event.preventDefault();
