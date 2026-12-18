@@ -423,17 +423,20 @@ html.motion .tilt-card.rv.in {
 
 .hero-bg {
   position: absolute;
-  inset: -8%;
-  background: url("/film-set-rental-los-angeles.jpg") center 46% / cover no-repeat;
+  inset: -2%;
+  background: url("/film-set-rental-los-angeles.jpg?v=2") center 46% / cover no-repeat;
   z-index: -3;
-  transform: scale(1.03);
+  transform: scale(1);
   animation: kb 42s var(--ease) infinite alternate;
   will-change: transform;
 }
 
 @keyframes kb {
+  from {
+    transform: scale(1);
+  }
   to {
-    transform: scale(1.06) translate3d(-0.35%, -0.25%, 0);
+    transform: scale(1.045);
   }
 }
 
