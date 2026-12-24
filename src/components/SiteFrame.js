@@ -336,7 +336,12 @@ function Reveal({ children }) {
     };
 
     mark();
-    return () => io.disconnect();
+    const mutations = new MutationObserver(mark);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mutations.disconnect();
+      io.disconnect();
+    };
   }, [path]);
 
   return children;

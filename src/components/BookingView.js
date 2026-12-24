@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { formatPrice, isPriced } from "@/lib/catalog";
 import { useQuote } from "@/components/QuoteProvider";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 function rentalDays(start, end) {
   if (!start || !end) return 1;
@@ -236,6 +237,15 @@ ${client.message}`;
               <button className="btn pri" type="submit" disabled={sending}>
                 {sending ? "Sending..." : step === "checkout" ? "Send check out" : "Send quote request"}
               </button>
+              <WhatsAppButton
+                name={client.name}
+                phone={client.phone}
+                email={client.email}
+                projectType={step === "checkout" ? "Check out" : "Package quote"}
+                dates={[rentalInfo.startDate, rentalInfo.endDate].filter(Boolean).join(" to ")}
+                items={items}
+                message={client.message}
+              />
               <button className="btn gho" type="button" onClick={() => setStep("review")}>Back</button>
             </div>
             <p className={`msg${error ? " bad" : ""}`} role="status">{status}</p>
