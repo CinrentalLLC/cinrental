@@ -4,6 +4,7 @@ import { useState } from "react";
 import { contact, formatPrice, projectTypes } from "@/lib/catalog";
 import { useQuote } from "@/components/QuoteProvider";
 import { Icon } from "@/components/Icons";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 function quoteText(items) {
   if (!items.length) return "";
@@ -116,9 +117,20 @@ export function ContactForm({ presetType = "" }) {
           onChange={update}
         />
       </label>
-      <button className="btn pri" type="submit" disabled={loading}>
-        {loading ? "Sending..." : "Send message"}
-      </button>
+      <div className="form-actions">
+        <button className="btn pri" type="submit" disabled={loading}>
+          {loading ? "Sending..." : "Send message"}
+        </button>
+        <WhatsAppButton
+          name={form.name}
+          phone={form.phone}
+          email={form.email}
+          projectType={form.projectType}
+          dates={form.dates}
+          items={items}
+          message={edited ? draft : ""}
+        />
+      </div>
       <p className={`msg${error ? " bad" : ""}`} role="status">
         {status}
       </p>
