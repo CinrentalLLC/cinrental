@@ -1,5 +1,9 @@
 import { Resend } from "resend";
 
+const FROM_ADDRESS = "Cin Rental <contact@cinrental.com>";
+const INTERNAL_RECIPIENTS = ["faez@cinrental.com", "shiva@cinrental.com"];
+const CONFIRMATION_REPLY_TO = ["shiva@cinrental.com", "faez@cinrental.com"];
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -12,6 +16,22 @@ function textToHtml(value) {
   return escapeHtml(value).replace(/\n/g, "<br>");
 }
 
+function sanitizeHeader(value) {
+  return String(value ?? "").replace(/[\r\n]/g, "");
+}
+
+function isValidEmail(value) {
+  const email = String(value ?? "").trim();
+  if (!email || email.length > 200) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function gearPriceLabel(item) {
+  if (item?.priceLabel) return String(item.priceLabel);
+  if (item?.dailyPrice == null) return "Ask for quote";
+  return `$${item.dailyPrice} / day`;
+}
+
 function gearHtml(items) {
   if (!Array.isArray(items) || items.length === 0) return "";
 
@@ -19,17 +39,105 @@ function gearHtml(items) {
     .map((item) => {
       const name = escapeHtml(item?.name || "Item");
       const qty = escapeHtml(item?.qty ?? 1);
-      const price =
-        item?.priceLabel
-          ? escapeHtml(item.priceLabel)
-          : item?.dailyPrice == null
-            ? "Ask for quote"
-            : `$${escapeHtml(item.dailyPrice)} / day`;
+      const price = escapeHtml(gearPriceLabel(item));
       return `<li>${name} · Qty ${qty} · ${price}</li>`;
     })
     .join("");
 
   return `<p><strong>Selected gear:</strong></p><ul>${rows}</ul>`;
+}
+
+function confirmationGearHtml(items) {
+  if (!Array.isArray(items) || items.length === 0) return "";
+
+  const rows = items
+    .map((item) => {
+      const name = escapeHtml(item?.name || "Item");
+      const qty = escapeHtml(item?.qty ?? 1);
+      const price = escapeHtml(gearPriceLabel(item));
+      return `<tr>
+        <td style="padding:10px 0;border-bottom:1px solid #2b2219;color:#f4ede3;">${name}</td>
+        <td style="padding:10px 8px;border-bottom:1px solid #2b2219;color:#f4ede3;text-align:center;">${qty}</td>
+        <td style="padding:10px 0;border-bottom:1px solid #2b2219;color:#f7c64b;text-align:right;">${price}</td>
+      </tr>`;
+    })
+    .join("");
+
+  return `
+    <p style="margin:24px 0 8px;color:#f7c64b;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;">Selected gear</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+      <tr>
+        <th align="left" style="padding:0 0 8px;color:#a99d8c;font-size:12px;font-weight:600;">Item</th>
+        <th align="center" style="padding:0 8px 8px;color:#a99d8c;font-size:12px;font-weight:600;">Qty</th>
+        <th align="right" style="padding:0 0 8px;color:#a99d8c;font-size:12px;font-weight:600;">Price</th>
+      </tr>
+      ${rows}
+    </table>
+  `;
+}
+
+function confirmationHtml({ name, phone, email, projectType, dates, message, items }) {
+  const greetingName = escapeHtml(name.trim() || "there");
+  const hasItems = Array.isArray(items) && items.length > 0;
+  const intro = hasItems
+    ? "Thank you for sending a quote request. Cin Rental received your inquiry and will follow up shortly with availability and next steps."
+    : "Thank you for contacting Cin Rental. We received your message and will follow up shortly.";
+
+  return `
+    <div style="margin:0;padding:0;background:#0b0907;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0b0907;padding:24px 12px;">
+        <tr>
+          <td align="center">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#14100c;border:1px solid #2b2219;border-radius:16px;overflow:hidden;">
+              <tr>
+                <td style="padding:28px 28px 12px;border-bottom:1px solid #2b2219;">
+                  <p style="margin:0 0 8px;color:#f7c64b;font-family:Georgia,serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;">Cin Rental</p>
+                  <h1 style="margin:0;color:#f4ede3;font-family:Georgia,serif;font-size:26px;line-height:1.3;">We received your ${hasItems ? "quote request" : "message"}</h1>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:24px 28px;font-family:Arial,Helvetica,sans-serif;color:#f4ede3;font-size:15px;line-height:1.6;">
+                  <p style="margin:0 0 16px;">Hi ${greetingName},</p>
+                  <p style="margin:0 0 20px;">${intro}</p>
+                  <p style="margin:24px 0 8px;color:#f7c64b;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;">Your details</p>
+                  <p style="margin:0 0 6px;"><strong>Name:</strong> ${escapeHtml(name) || "Not provided"}</p>
+                  <p style="margin:0 0 6px;"><strong>Email:</strong> ${escapeHtml(email) || "Not provided"}</p>
+                  <p style="margin:0 0 6px;"><strong>Phone:</strong> ${escapeHtml(phone) || "Not provided"}</p>
+                  <p style="margin:0 0 6px;"><strong>Project type:</strong> ${escapeHtml(projectType) || "Not provided"}</p>
+                  <p style="margin:0 0 6px;"><strong>Shoot dates:</strong> ${escapeHtml(dates) || "Not provided"}</p>
+                  ${confirmationGearHtml(items)}
+                  <p style="margin:24px 0 8px;color:#f7c64b;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;">Message</p>
+                  <p style="margin:0;color:#f4ede3;">${textToHtml(message) || "No message provided"}</p>
+                  <p style="margin:28px 0 8px;color:#f7c64b;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;">Contact Cin Rental</p>
+                  <p style="margin:0 0 6px;">Phone: (818) 918-8981</p>
+                  <p style="margin:0 0 6px;">Email: <a href="mailto:shiva@cinrental.com" style="color:#f7c64b;text-decoration:none;">shiva@cinrental.com</a></p>
+                  <p style="margin:0 0 6px;">Email: <a href="mailto:faez@cinrental.com" style="color:#f7c64b;text-decoration:none;">faez@cinrental.com</a></p>
+                  <p style="margin:0 0 6px;">10523 Burbank Blvd, North Hollywood, CA 91601</p>
+                  <p style="margin:0;"><a href="https://www.cinrental.com" style="color:#f7c64b;text-decoration:none;">https://www.cinrental.com</a></p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+async function sendCustomerConfirmation(resend, payload) {
+  const { error } = await resend.emails.send({
+    from: FROM_ADDRESS,
+    to: [payload.email],
+    replyTo: CONFIRMATION_REPLY_TO,
+    subject: payload.hasItems
+      ? "We received your Cin Rental quote request"
+      : "We received your message — Cin Rental",
+    html: confirmationHtml(payload),
+  });
+
+  if (error) {
+    throw new Error(error.message || "Unable to send confirmation email.");
+  }
 }
 
 export async function POST(req) {
@@ -45,18 +153,21 @@ export async function POST(req) {
     const resend = new Resend(apiKey);
     const body = await req.json();
 
-    const name = String(body.name || "").slice(0, 200);
-    const phone = String(body.phone || "").slice(0, 80);
-    const email = String(body.email || "").slice(0, 200);
-    const projectType = String(body.projectType || "").slice(0, 120);
-    const dates = String(body.dates || "").slice(0, 200);
+    const name = sanitizeHeader(String(body.name || "").slice(0, 200));
+    const phone = sanitizeHeader(String(body.phone || "").slice(0, 80));
+    const email = sanitizeHeader(String(body.email || "").slice(0, 200)).trim();
+    const projectType = sanitizeHeader(String(body.projectType || "").slice(0, 120));
+    const dates = sanitizeHeader(String(body.dates || "").slice(0, 200));
     const message = String(body.message || "").slice(0, 8000);
+    const items = Array.isArray(body.items) ? body.items : [];
+    const validatedCustomerEmail = isValidEmail(email) ? email : "";
+    const hasItems = items.length > 0;
 
     const { data, error } = await resend.emails.send({
-      from: "Cin Rental <contact@cinrental.com>",
-      to: ["faez@cinrental.com", "shiva@cinrental.com"],
-      subject: `New Contact Message from ${name || "website"}`,
-      replyTo: email || undefined,
+      from: FROM_ADDRESS,
+      to: INTERNAL_RECIPIENTS,
+      subject: sanitizeHeader(`New Contact Message from ${name || "website"}`),
+      replyTo: validatedCustomerEmail || undefined,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px;">
           <h2>New Contact Message from Cin Rental Website</h2>
@@ -66,7 +177,7 @@ export async function POST(req) {
           <p><strong>Project Type:</strong> ${escapeHtml(projectType) || "Not provided"}</p>
           <p><strong>Shoot dates:</strong> ${escapeHtml(dates) || "Not provided"}</p>
           <hr />
-          ${gearHtml(body.items)}
+          ${gearHtml(items)}
           <p><strong>Message:</strong></p>
           <p>${textToHtml(message) || "No message provided"}</p>
         </div>
@@ -81,7 +192,33 @@ export async function POST(req) {
       );
     }
 
-    return Response.json({ success: true, id: data?.id || null });
+    let confirmationSent = false;
+    if (validatedCustomerEmail) {
+      try {
+        await sendCustomerConfirmation(resend, {
+          name,
+          phone,
+          email: validatedCustomerEmail,
+          projectType,
+          dates,
+          message,
+          items,
+          hasItems,
+        });
+        confirmationSent = true;
+      } catch (confirmationError) {
+        console.error(
+          "CONFIRMATION EMAIL ERROR:",
+          confirmationError?.message || confirmationError
+        );
+      }
+    }
+
+    return Response.json({
+      success: true,
+      id: data?.id || null,
+      confirmationSent,
+    });
   } catch (error) {
     console.error("SERVER ERROR:", error.message);
     return Response.json(
