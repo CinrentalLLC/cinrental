@@ -128,7 +128,7 @@ export function ContactForm({ presetType = "" }) {
           projectType={form.projectType}
           dates={form.dates}
           items={items}
-          message={edited ? draft : ""}
+          message={message}
         />
       </div>
       <p className={`msg${error ? " bad" : ""}`} role="status">

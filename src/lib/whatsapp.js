@@ -22,10 +22,14 @@ export function autoQuoteMessage(items) {
   return list ? `Quote list:\n${list}` : "";
 }
 
-function isAutoQuoteMessage(message, items) {
+function extraCustomerMessage(message, items) {
   const custom = trimValue(message);
-  if (!custom) return true;
-  return custom === autoQuoteMessage(items);
+  if (!custom) return "";
+  const auto = autoQuoteMessage(items);
+  if (!auto) return custom;
+  if (custom === auto) return "";
+  if (custom.startsWith(auto)) return custom.slice(auto.length).trim();
+  return custom;
 }
 
 export function buildWhatsAppMessage({
@@ -56,8 +60,8 @@ export function buildWhatsAppMessage({
     lines.push("", "Quote list:", gearList);
   }
 
-  const custom = trimValue(message);
-  if (custom && !isAutoQuoteMessage(custom, items)) {
+  const custom = extraCustomerMessage(message, items);
+  if (custom) {
     lines.push("", custom);
   }
 
