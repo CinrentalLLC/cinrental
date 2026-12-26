@@ -100,7 +100,7 @@ export const cameras = [
   {
     name: "Blackmagic Pocket Cinema Camera",
     img: "/blackmagic-pocket-cinema-camera-rental-los-angeles.jpg",
-    dailyPrice: 95,
+    dailyPrice: 55,
     stock: 1,
   },
   {
