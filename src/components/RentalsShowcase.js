@@ -157,7 +157,7 @@ export default function RentalsShowcase() {
           <div className="grid" id="grid" ref={gridRef}>
             {departments.map((item) => (
               <article className="rent-card" key={item.href}>
-                <Link href={item.href} aria-label={`${item.title}: ${item.blurb}`}>
+                <Link href={item.href} aria-label={`${item.title} ${item.blurb}`}>
                   <img src={item.img} alt={item.blurb} />
                   <span className="shade" />
                   <span className="glare" />
@@ -166,7 +166,7 @@ export default function RentalsShowcase() {
                   </span>
                   <span className="card-body">
                     <span>
-                      <h3>{item.title}</h3>
+                      <h3>{item.title}</h3>{" "}
                       <p>{item.blurb}</p>
                     </span>
                     <span className="go">
