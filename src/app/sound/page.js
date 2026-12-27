@@ -4,7 +4,7 @@ import { sound } from "@/lib/catalog";
 export const metadata = {
   title: "Sound Equipment Rentals in Los Angeles",
   description:
-    "Professional microphones, wireless lavaliers, boom support, and the Sound Devices MixPre-6 audio recorder for rent in Los Angeles.",
+    "Professional microphones, wireless lavaliers, boom support, the Sound Devices MixPre-6 audio recorder, and a RØDECaster Pro II Podcast Kit for rent in Los Angeles.",
   alternates: { canonical: "/sound" },
 };
 
@@ -13,7 +13,7 @@ export default function Page() {
     <CatalogView
       eyebrow="Rentals"
       title="Sound Equipment Rentals in Los Angeles"
-      lead="Professional microphones, wireless lavaliers, boom support, and audio recording equipment."
+      lead="Professional microphones, wireless lavaliers, boom support, audio recording equipment, and podcast kits."
       active="Sound"
       items={sound}
     />

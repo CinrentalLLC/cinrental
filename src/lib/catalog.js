@@ -116,6 +116,12 @@ export const cameras = [
     stock: 1,
   },
   {
+    name: "Nikon D7100 DSLR",
+    img: "/nikon-d7100-dslr-camera-rental-los-angeles.jpg",
+    dailyPrice: 32,
+    stock: 1,
+  },
+  {
     name: "Camera Accessories",
     img: "/camera-accessories-rental-los-angeles.jpg",
     href: "/camera-accessories",
@@ -193,6 +199,12 @@ export const lenses = [
     dailyPrice: 65,
     stock: 1,
   },
+  {
+    name: "Sigma 70-300mm f/4-5.6 DG Macro",
+    img: "/sigma-70-300mm-f4-5-6-dg-macro-lens-rental-los-angeles.jpg",
+    dailyPrice: 10,
+    stock: 1,
+  },
 ];
 
 export const lighting = [
@@ -224,6 +236,12 @@ export const lighting = [
     name: "Nanlite PavoTube II 30C",
     img: "/nanlite-pavotube-ii-30c-rental-los-angeles.jpg",
     dailyPrice: 45,
+    stock: 1,
+  },
+  {
+    name: "Aputure Light Dome 150 Parabolic Softbox with Grid & Diffusion",
+    img: "/aputure-light-dome-150-parabolic-softbox-rental-los-angeles.jpg",
+    dailyPrice: 20,
     stock: 1,
   },
 ];
@@ -286,6 +304,12 @@ export const sound = [
     dailyPrice: 60,
     stock: 2,
   },
+  {
+    name: "RØDECaster Pro II Podcast Kit",
+    img: "/rodecaster-pro-ii-podcast-kit-rental-los-angeles.jpg",
+    dailyPrice: 56,
+    stock: 1,
+  },
 ];
 
 export const monitors = [
@@ -343,6 +367,20 @@ export const accessories = [
     img: "/tilta-nucleus-kit.jpg",
     dailyPrice: 75,
     stock: 2,
+    fit: "contain",
+  },
+  {
+    name: "Neewer SR101 Camera Shoulder Rig Kit with Matte Box & Follow Focus",
+    img: "/neewer-sr101-camera-shoulder-rig-kit.jpg",
+    dailyPrice: 12,
+    stock: 1,
+    fit: "contain",
+  },
+  {
+    name: "IndiPRO Tools 2 x Micro-Series 98Wh Li-Ion V-Mount Batteries with Dual V-Mount B",
+    img: "/indipro-micro-series-98wh-v-mount-batteries.jpg",
+    dailyPrice: 35,
+    stock: 1,
     fit: "contain",
   },
 ];
@@ -439,6 +477,12 @@ export const studios = [
     dailyPrice: 300,
     priceLabel: "Starting at $300",
     note: "Studio rentals may vary by hours, setup, and production needs.",
+  },
+  {
+    name: "Editing Controllers / Keyboards / Control Surfaces",
+    img: "/editing-controllers-keyboards-control-surfaces.jpg",
+    dailyPrice: 33,
+    stock: 1,
   },
 ];
 
