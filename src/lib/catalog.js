@@ -456,8 +456,8 @@ export const contact = {
   phoneDisplay: "(818) 918-8981",
   phoneHref: "tel:+18189188981",
   emails: ["shiva@cinrental.com", "faez@cinrental.com"],
-  address: ["10523 Burbank BLVD", "North Hollywood, CA 91601"],
-  maps: "https://www.google.com/maps/search/?api=1&query=10523+Burbank+Blvd+North+Hollywood+CA+91601",
+  address: ["10523 Burbank Blvd unit #216", "North Hollywood, CA 91601"],
+  maps: "https://www.google.com/maps/search/?api=1&query=10523+Burbank+Blvd+unit+%23216+North+Hollywood+CA+91601",
   socials: [
     {
       label: "Instagram",
