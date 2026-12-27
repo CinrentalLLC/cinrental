@@ -112,7 +112,7 @@ function confirmationHtml({ name, phone, email, projectType, dates, message, ite
                   <p style="margin:0 0 6px;">Phone: (818) 918-8981</p>
                   <p style="margin:0 0 6px;">Email: <a href="mailto:shiva@cinrental.com" style="color:#f7c64b;text-decoration:none;">shiva@cinrental.com</a></p>
                   <p style="margin:0 0 6px;">Email: <a href="mailto:faez@cinrental.com" style="color:#f7c64b;text-decoration:none;">faez@cinrental.com</a></p>
-                  <p style="margin:0 0 6px;">10523 Burbank Blvd, North Hollywood, CA 91601</p>
+                  <p style="margin:0 0 6px;">10523 Burbank Blvd unit #216, North Hollywood, CA 91601</p>
                   <p style="margin:0;"><a href="https://www.cinrental.com" style="color:#f7c64b;text-decoration:none;">https://www.cinrental.com</a></p>
                 </td>
               </tr>
