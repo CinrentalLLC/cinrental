@@ -4,7 +4,7 @@ import { lenses } from "@/lib/catalog";
 export const metadata = {
   title: "Lens Rentals in Los Angeles",
   description:
-    "Sony, Canon, and Sigma cine lens rentals in Los Angeles, including zooms, high speed primes, and a Metabones EF to E-mount adapter.",
+    "Sony, Canon, and Sigma cine lens rentals in Los Angeles, including zooms, high speed primes, a Sigma 70-300mm f/4-5.6 DG Macro, and a Metabones EF to E-mount adapter.",
   alternates: { canonical: "/lenses" },
 };
 
