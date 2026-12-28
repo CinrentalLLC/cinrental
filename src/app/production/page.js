@@ -1,12 +1,13 @@
 import CatalogView from "@/components/CatalogView";
 import { productions } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Production Services in Los Angeles",
   description:
     "Cinematic production solutions for films, live events, music videos, podcasts, and branded content in Los Angeles.",
-  alternates: { canonical: "/production" },
-};
+  path: "/production",
+});
 
 export default function Page() {
   return (

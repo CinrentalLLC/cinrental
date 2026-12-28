@@ -1,12 +1,13 @@
 import CatalogView from "@/components/CatalogView";
 import { monitors } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Monitor Rentals in Los Angeles",
   description:
     "On-camera monitors, field monitors, and production monitor kits for daily, weekly, and package rentals in Los Angeles.",
-  alternates: { canonical: "/monitors" },
-};
+  path: "/monitors",
+});
 
 export default function Page() {
   return (

@@ -44,7 +44,7 @@ function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const rentalsActive = rentalPaths.includes(path);
+  const rentalsActive = rentalPaths.includes(path) || path.startsWith("/cameras/");
 
   return (
     <header className={`nav${solid || open ? " solid" : ""}${open ? " open" : ""}`}>
@@ -277,6 +277,7 @@ function Footer() {
               <li><Link href="/custom-set">Custom set</Link></li>
               <li><Link href="/#sale">Sale</Link></li>
               <li><Link href="/about-us">About</Link></li>
+              <li><Link href="/faq">FAQ</Link></li>
             </ul>
           </div>
           <div>

@@ -90,24 +90,28 @@ export const cameras = [
     img: "/sony-fx6-camera-rental-los-angeles.jpg",
     dailyPrice: 180,
     stock: 2,
+    pageHref: "/cameras/sony-fx6-rental-los-angeles",
   },
   {
     name: "Sony FX3",
     img: "/sony-fx3-camera-rental-los-angeles.jpg",
     dailyPrice: 120,
     stock: 2,
+    pageHref: "/cameras/sony-fx3-rental-los-angeles",
   },
   {
     name: "Blackmagic Pocket Cinema Camera",
     img: "/blackmagic-pocket-cinema-camera-rental-los-angeles.jpg",
     dailyPrice: 55,
     stock: 1,
+    pageHref: "/cameras/blackmagic-pocket-cinema-camera-rental-los-angeles",
   },
   {
     name: "Canon R5 Mark II",
     img: "/canon-r5-mark-ii-camera-rental-los-angeles.jpg",
     dailyPrice: 130,
     stock: 1,
+    pageHref: "/cameras/canon-r5-mark-ii-rental-los-angeles",
   },
   {
     name: "PTZ Optics Producer 4K",

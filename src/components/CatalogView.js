@@ -35,7 +35,9 @@ function ProductCard({ item }) {
         <img src={encodeURI(item.img)} alt={item.name} />
       </div>
       <div className="pad">
-        <h3>{item.name}</h3>
+        <h3>
+          {item.pageHref ? <Link href={item.pageHref}>{item.name}</Link> : item.name}
+        </h3>
         {item.href ? (
           <span className="avail">{item.stockText}</span>
         ) : (
