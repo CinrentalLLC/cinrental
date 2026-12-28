@@ -1,11 +1,12 @@
 import { ContactBand } from "@/components/ContactForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description:
     "Contact Cin Rental in North Hollywood for camera rentals, production services, and studio rentals. Call (818) 918-8981.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function Page() {
   return (

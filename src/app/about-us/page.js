@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About Us",
   description:
     "Cin Rental & Production was established in 2023 in Los Angeles by filmmakers Shiva Khademi and Faez Moradipour.",
-  alternates: { canonical: "/about-us" },
-};
+  path: "/about-us",
+});
 
 export default function AboutUsPage() {
   return (

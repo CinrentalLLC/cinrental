@@ -7,6 +7,18 @@
     <loc>https://www.cinrental.com/cameras</loc>
   </url>
   <url>
+    <loc>https://www.cinrental.com/cameras/sony-fx6-rental-los-angeles</loc>
+  </url>
+  <url>
+    <loc>https://www.cinrental.com/cameras/sony-fx3-rental-los-angeles</loc>
+  </url>
+  <url>
+    <loc>https://www.cinrental.com/cameras/canon-r5-mark-ii-rental-los-angeles</loc>
+  </url>
+  <url>
+    <loc>https://www.cinrental.com/cameras/blackmagic-pocket-cinema-camera-rental-los-angeles</loc>
+  </url>
+  <url>
     <loc>https://www.cinrental.com/lenses</loc>
   </url>
   <url>
@@ -41,5 +53,8 @@
   </url>
   <url>
     <loc>https://www.cinrental.com/contact</loc>
+  </url>
+  <url>
+    <loc>https://www.cinrental.com/faq</loc>
   </url>
 </urlset>

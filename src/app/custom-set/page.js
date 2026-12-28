@@ -1,13 +1,14 @@
 import Link from "next/link";
 import RentalsShowcase from "@/components/RentalsShowcase";
 import { ContactBand } from "@/components/ContactForm";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Custom Set",
   description:
     "Build a custom cinema package from Cin Rental cameras, lenses, lighting, grip, sound, and studio gear in Los Angeles.",
-  alternates: { canonical: "/custom-set" },
-};
+  path: "/custom-set",
+});
 
 export default function Page() {
   return (
