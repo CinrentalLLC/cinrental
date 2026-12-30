@@ -88,6 +88,8 @@ export const cameras = [
   {
     name: "Sony FX6",
     img: "/sony-fx6-camera-rental-los-angeles.jpg",
+    imgWidth: 800,
+    imgHeight: 533,
     dailyPrice: 180,
     stock: 2,
     pageHref: "/cameras/sony-fx6-rental-los-angeles",
@@ -95,6 +97,8 @@ export const cameras = [
   {
     name: "Sony FX3",
     img: "/sony-fx3-camera-rental-los-angeles.jpg",
+    imgWidth: 800,
+    imgHeight: 533,
     dailyPrice: 120,
     stock: 2,
     pageHref: "/cameras/sony-fx3-rental-los-angeles",
@@ -102,6 +106,8 @@ export const cameras = [
   {
     name: "Blackmagic Pocket Cinema Camera",
     img: "/blackmagic-pocket-cinema-camera-rental-los-angeles.jpg",
+    imgWidth: 800,
+    imgHeight: 533,
     dailyPrice: 55,
     stock: 1,
     pageHref: "/cameras/blackmagic-pocket-cinema-camera-rental-los-angeles",
@@ -109,6 +115,8 @@ export const cameras = [
   {
     name: "Canon R5 Mark II",
     img: "/canon-r5-mark-ii-camera-rental-los-angeles.jpg",
+    imgWidth: 800,
+    imgHeight: 533,
     dailyPrice: 130,
     stock: 1,
     pageHref: "/cameras/canon-r5-mark-ii-rental-los-angeles",
@@ -116,12 +124,22 @@ export const cameras = [
   {
     name: "PTZ Optics Producer 4K",
     img: "/ptz-optics-producer-4k-camera-system-los-angeles.jpg",
+    imgWidth: 1536,
+    imgHeight: 1024,
+    thumb: "/ptz-optics-producer-4k-camera-system-los-angeles-thumb.jpg",
+    thumbWidth: 216,
+    thumbHeight: 144,
     dailyPrice: 150,
     stock: 1,
   },
   {
     name: "Nikon D7100 DSLR",
     img: "/nikon-d7100-dslr-camera-rental-los-angeles.jpg",
+    imgWidth: 1535,
+    imgHeight: 1025,
+    thumb: "/nikon-d7100-dslr-camera-rental-los-angeles-thumb.jpg",
+    thumbWidth: 216,
+    thumbHeight: 144,
     dailyPrice: 32,
     stock: 1,
   },

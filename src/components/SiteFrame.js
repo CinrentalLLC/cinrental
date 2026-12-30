@@ -51,7 +51,7 @@ function Header() {
       <div className="wrap nav-bar">
         <Link href="/" className="brand" aria-label="Cin Rental home">
           <span className="logo-frame">
-            <img src="/logo.png" alt="" />
+            <img src="/logo.png" alt="" width={637} height={444} fetchPriority="high" />
           </span>
         </Link>
 
@@ -235,7 +235,7 @@ function Footer() {
           <div>
             <Link href="/" className="brand" aria-label="Cin Rental home">
               <span className="logo-frame">
-                <img src="/logo.png" alt="" />
+                <img src="/logo.png" alt="" width={637} height={444} />
               </span>
             </Link>
             <p style={{ color: "var(--mute)", marginTop: 14, maxWidth: 320, fontSize: 15 }}>
