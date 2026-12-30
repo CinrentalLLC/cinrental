@@ -1936,13 +1936,14 @@ footer {
   gap: 30px;
 }
 
-footer h4 {
+footer h2 {
   margin: 0 0 14px;
   font-family: var(--font-manrope), system-ui, sans-serif;
   font-size: 13px;
   color: var(--mute);
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1.6;
 }
 
 footer ul {
@@ -2285,12 +2286,23 @@ footer li a:hover {
   }
 
   .dots button {
+    position: relative;
     width: 6px;
     height: 6px;
     padding: 0;
     border-radius: 3px;
     background: #ffffff33;
     transition: width 0.4s var(--ease), background 0.4s;
+  }
+
+  .dots button::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
   }
 
   .dots button.on {

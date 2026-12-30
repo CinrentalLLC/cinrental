@@ -256,7 +256,7 @@ function Footer() {
             </div>
           </div>
           <div>
-            <h4>Rentals</h4>
+            <h2>Rentals</h2>
             <ul>
               {departments.slice(0, 6).map((item) => (
                 <li key={item.href}>
@@ -269,7 +269,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h2>Company</h2>
             <ul>
               <li><Link href="/production">Production</Link></li>
               <li><Link href="/packages">Packages</Link></li>
@@ -281,7 +281,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h2>Contact</h2>
             <ul>
               <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
               {contact.emails.map((email) => (

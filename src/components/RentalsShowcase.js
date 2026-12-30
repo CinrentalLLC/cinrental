@@ -143,6 +143,26 @@ export default function RentalsShowcase() {
     card?.scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
   };
 
+  const onDotPointer = (event) => {
+    if (event.detail === 0) return;
+    const buttons = [...event.currentTarget.querySelectorAll("button")];
+    let best = 0;
+    let bestDistance = Infinity;
+    buttons.forEach((button, index) => {
+      const rect = button.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      const distance = dx * dx + dy * dy;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = index;
+      }
+    });
+    event.preventDefault();
+    event.stopPropagation();
+    scrollTo(best);
+  };
+
   return (
     <section className="rent" id="rentals">
       <div className="wrap">
@@ -178,10 +198,11 @@ export default function RentalsShowcase() {
             ))}
           </div>
         </div>
-        <div className="dots" role="tablist" aria-label="Rental departments">
+        <div className="dots" role="group" aria-label="Rental departments" onClickCapture={onDotPointer}>
           {departments.map((item, index) => (
             <button
               key={item.href}
+              type="button"
               className={index === active ? "on" : ""}
               aria-label={item.title}
               aria-pressed={index === active}
