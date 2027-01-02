@@ -30,7 +30,12 @@ function FeaturedRow({ item }) {
   return (
     <TiltCard tag="article" className="prow rv">
       <span className="pico">
-        <img src={item.img} alt="" />
+        <img
+          src={item.thumb || item.img}
+          alt=""
+          width={item.thumbWidth || item.imgWidth}
+          height={item.thumbHeight || item.imgHeight}
+        />
       </span>
       <div>
         <h3>{item.name}</h3>

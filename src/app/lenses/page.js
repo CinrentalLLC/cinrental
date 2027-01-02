@@ -1,12 +1,13 @@
 import CatalogView from "@/components/CatalogView";
 import { lenses } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Lens Rentals in Los Angeles",
   description:
-    "Sony, Canon, and Sigma cine lens rentals in Los Angeles, including zooms, high speed primes, and a Metabones EF to E-mount adapter.",
-  alternates: { canonical: "/lenses" },
-};
+    "Sony, Canon, and Sigma cine lens rentals in Los Angeles, including zooms, high speed primes, a Sigma 70-300mm f/4-5.6 DG Macro, and a Metabones EF to E-mount adapter.",
+  path: "/lenses",
+});
 
 export default function Page() {
   return (

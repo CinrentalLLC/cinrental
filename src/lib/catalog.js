@@ -88,31 +88,59 @@ export const cameras = [
   {
     name: "Sony FX6",
     img: "/sony-fx6-camera-rental-los-angeles.jpg",
+    imgWidth: 800,
+    imgHeight: 533,
     dailyPrice: 180,
     stock: 2,
+    pageHref: "/cameras/sony-fx6-rental-los-angeles",
   },
   {
     name: "Sony FX3",
     img: "/sony-fx3-camera-rental-los-angeles.jpg",
+    imgWidth: 800,
+    imgHeight: 533,
     dailyPrice: 120,
     stock: 2,
+    pageHref: "/cameras/sony-fx3-rental-los-angeles",
   },
   {
     name: "Blackmagic Pocket Cinema Camera",
     img: "/blackmagic-pocket-cinema-camera-rental-los-angeles.jpg",
-    dailyPrice: 95,
+    imgWidth: 800,
+    imgHeight: 533,
+    dailyPrice: 55,
     stock: 1,
+    pageHref: "/cameras/blackmagic-pocket-cinema-camera-rental-los-angeles",
   },
   {
     name: "Canon R5 Mark II",
     img: "/canon-r5-mark-ii-camera-rental-los-angeles.jpg",
+    imgWidth: 800,
+    imgHeight: 533,
     dailyPrice: 130,
     stock: 1,
+    pageHref: "/cameras/canon-r5-mark-ii-rental-los-angeles",
   },
   {
     name: "PTZ Optics Producer 4K",
     img: "/ptz-optics-producer-4k-camera-system-los-angeles.jpg",
+    imgWidth: 1536,
+    imgHeight: 1024,
+    thumb: "/ptz-optics-producer-4k-camera-system-los-angeles-thumb.jpg",
+    thumbWidth: 216,
+    thumbHeight: 144,
     dailyPrice: 150,
+    stock: 1,
+  },
+  {
+    name: "Nikon D7100 DSLR",
+    img: "/nikon-d7100-dslr-camera-rental-los-angeles.jpg",
+    imgWidth: 1535,
+    imgHeight: 1025,
+    thumb: "/nikon-d7100-dslr-camera-rental-los-angeles-thumb.jpg",
+    thumbWidth: 216,
+    thumbHeight: 144,
+    dailyPrice: 32,
     stock: 1,
   },
   {
@@ -193,6 +221,12 @@ export const lenses = [
     dailyPrice: 65,
     stock: 1,
   },
+  {
+    name: "Sigma 70-300mm f/4-5.6 DG Macro",
+    img: "/sigma-70-300mm-f4-5-6-dg-macro-lens-rental-los-angeles.jpg",
+    dailyPrice: 10,
+    stock: 1,
+  },
 ];
 
 export const lighting = [
@@ -224,6 +258,12 @@ export const lighting = [
     name: "Nanlite PavoTube II 30C",
     img: "/nanlite-pavotube-ii-30c-rental-los-angeles.jpg",
     dailyPrice: 45,
+    stock: 1,
+  },
+  {
+    name: "Aputure Light Dome 150 Parabolic Softbox with Grid & Diffusion",
+    img: "/aputure-light-dome-150-parabolic-softbox-rental-los-angeles.jpg",
+    dailyPrice: 20,
     stock: 1,
   },
 ];
@@ -286,6 +326,12 @@ export const sound = [
     dailyPrice: 60,
     stock: 2,
   },
+  {
+    name: "RØDECaster Pro II Podcast Kit",
+    img: "/rodecaster-pro-ii-podcast-kit-rental-los-angeles.jpg",
+    dailyPrice: 56,
+    stock: 1,
+  },
 ];
 
 export const monitors = [
@@ -343,6 +389,20 @@ export const accessories = [
     img: "/tilta-nucleus-kit.jpg",
     dailyPrice: 75,
     stock: 2,
+    fit: "contain",
+  },
+  {
+    name: "Neewer SR101 Camera Shoulder Rig Kit with Matte Box & Follow Focus",
+    img: "/neewer-sr101-camera-shoulder-rig-kit.jpg",
+    dailyPrice: 12,
+    stock: 1,
+    fit: "contain",
+  },
+  {
+    name: "IndiPRO Tools 2 x Micro-Series 98Wh Li-Ion V-Mount Batteries with Dual V-Mount B",
+    img: "/indipro-micro-series-98wh-v-mount-batteries.jpg",
+    dailyPrice: 35,
+    stock: 1,
     fit: "contain",
   },
 ];
@@ -440,6 +500,12 @@ export const studios = [
     priceLabel: "Starting at $300",
     note: "Studio rentals may vary by hours, setup, and production needs.",
   },
+  {
+    name: "Editing Controllers / Keyboards / Control Surfaces",
+    img: "/editing-controllers-keyboards-control-surfaces.jpg",
+    dailyPrice: 33,
+    stock: 1,
+  },
 ];
 
 export const projectTypes = [
@@ -456,8 +522,8 @@ export const contact = {
   phoneDisplay: "(818) 918-8981",
   phoneHref: "tel:+18189188981",
   emails: ["shiva@cinrental.com", "faez@cinrental.com"],
-  address: ["10523 Burbank BLVD", "North Hollywood, CA 91601"],
-  maps: "https://www.google.com/maps/search/?api=1&query=10523+Burbank+Blvd+North+Hollywood+CA+91601",
+  address: ["10523 Burbank Blvd unit #216", "North Hollywood, CA 91601"],
+  maps: "https://www.google.com/maps/search/?api=1&query=10523+Burbank+Blvd+unit+%23216+North+Hollywood+CA+91601",
   socials: [
     {
       label: "Instagram",

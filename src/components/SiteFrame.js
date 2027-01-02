@@ -44,14 +44,14 @@ function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const rentalsActive = rentalPaths.includes(path);
+  const rentalsActive = rentalPaths.includes(path) || path.startsWith("/cameras/");
 
   return (
     <header className={`nav${solid || open ? " solid" : ""}${open ? " open" : ""}`}>
       <div className="wrap nav-bar">
         <Link href="/" className="brand" aria-label="Cin Rental home">
           <span className="logo-frame">
-            <img src="/logo.png" alt="" />
+            <img src="/logo.png" alt="" width={637} height={444} fetchPriority="high" />
           </span>
         </Link>
 
@@ -235,7 +235,7 @@ function Footer() {
           <div>
             <Link href="/" className="brand" aria-label="Cin Rental home">
               <span className="logo-frame">
-                <img src="/logo.png" alt="" />
+                <img src="/logo.png" alt="" width={637} height={444} />
               </span>
             </Link>
             <p style={{ color: "var(--mute)", marginTop: 14, maxWidth: 320, fontSize: 15 }}>
@@ -256,7 +256,7 @@ function Footer() {
             </div>
           </div>
           <div>
-            <h4>Rentals</h4>
+            <h2>Rentals</h2>
             <ul>
               {departments.slice(0, 6).map((item) => (
                 <li key={item.href}>
@@ -269,7 +269,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h2>Company</h2>
             <ul>
               <li><Link href="/production">Production</Link></li>
               <li><Link href="/packages">Packages</Link></li>
@@ -277,10 +277,11 @@ function Footer() {
               <li><Link href="/custom-set">Custom set</Link></li>
               <li><Link href="/#sale">Sale</Link></li>
               <li><Link href="/about-us">About</Link></li>
+              <li><Link href="/faq">FAQ</Link></li>
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h2>Contact</h2>
             <ul>
               <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
               {contact.emails.map((email) => (

@@ -6,7 +6,7 @@ const CONFIRMATION_REPLY_TO = "shiva@cinrental.com";
 const CONTACT_PHONE = "(818) 918-8981";
 const CONTACT_EMAIL_SHIVA = "shiva@cinrental.com";
 const CONTACT_EMAIL_FAEZ = "faez@cinrental.com";
-const CONTACT_ADDRESS = "10523 Burbank Blvd, North Hollywood, CA 91601";
+const CONTACT_ADDRESS = "10523 Burbank Blvd unit #216, North Hollywood, CA 91601";
 const CONTACT_WEBSITE = "https://www.cinrental.com";
 
 function escapeHtml(value) {
